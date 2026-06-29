@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #060a12;
+  color: #e2e8f0;
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow: hidden;
+}
+
+/* ── CELLS ── */
+.cell {
+  width: 24px;
+  height: 24px;
+  border: 1px solid #0d1520;
+  transition: background-color 0.05s;
+  cursor: pointer;
+  position: relative;
+}
+
+.cell-unvisited {
+  background: #111827;
+}
+
+.cell-wall {
+  background: #ff3366;
+  border-color: #cc1144;
+}
+
+.cell-start {
+  background: #00ff88;
+  border-color: #00cc66;
+  box-shadow: 0 0 8px #00ff8880;
+}
+
+.cell-end {
+  background: #ff4444;
+  border-color: #cc0000;
+  box-shadow: 0 0 8px #ff444480;
+}
+
+.cell-visited {
+  background: #1a3a6b;
+  animation: visitedAnim 0.3s ease forwards;
+}
+
+.cell-path {
+  background: #ffd700;
+  animation: pathAnim 0.4s ease forwards;
+  box-shadow: 0 0 6px #ffd70060;
+}
+
+.cell-weighted {
+  background: #9333ea;
+  border-color: #7c22d4;
+}
+
+@keyframes visitedAnim {
+  0% {
+    transform: scale(0.3);
+    background: #60a5fa;
+    border-radius: 50%;
+  }
+
+  50% {
+    transform: scale(1.2);
+    background: #2563eb;
+  }
+
+  100% {
+    transform: scale(1.0);
+    background: #1a3a6b;
+    border-radius: 2px;
+  }
+}
+
+@keyframes pathAnim {
+  0% {
+    transform: scale(0.5);
+    background: #fff176;
+  }
+
+  60% {
+    transform: scale(1.3);
+  }
+
+  100% {
+    transform: scale(1.0);
+    background: #ffd700;
+  }
+}
+
+/* ── GRID ── */
+.grid-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.grid {
+  display: inline-grid;
+  gap: 0;
+  border: 2px solid #1e3a5f;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 0 40px #1a3a6b40, 0 0 80px #0d1a3320;
+}
